@@ -2,26 +2,81 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
   }
-}
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    background-color: #FAFAF9;
+    color: #1C1917;
+    font-family: var(--font-inter), sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-jakarta), Outfit, sans-serif;
+    font-weight: 500;
+    color: #1C1917;
+  }
+
+  ::selection {
+    background-color: #5C8A5E;
+    color: #FAFAF9;
+  }
+
+  :focus-visible {
+    outline: 2px solid #5C8A5E;
+    outline-offset: 2px;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Dot grid — dark dots on light bg */
+  .dot-grid-light {
+    background-image: radial-gradient(rgba(28, 25, 23, 0.07) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+  }
+
+  /* Dot grid — white dots on dark bg */
+  .dot-grid-dark {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+  }
+
+  /* Cross/hash grid — subtle on warm bg */
+  .cross-grid {
+    background-image:
+      linear-gradient(rgba(28, 25, 23, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(28, 25, 23, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Diagonal lines — subtle */
+  .diagonal-lines {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 12px,
+      rgba(28, 25, 23, 0.025) 12px,
+      rgba(28, 25, 23, 0.025) 13px
+    );
+  }
+
+  /* Grain overlay on dark sections */
+  .grain-dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 0;
   }
 }
